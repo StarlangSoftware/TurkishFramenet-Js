@@ -2,6 +2,7 @@ export declare class Frame {
     private readonly name;
     private readonly lexicalUnits;
     private readonly frameElements;
+    private readonly frameElementDefinitions;
     /**
      * Constructor of {@link Frame} class which takes inputStream as input and reads the frame
      *
@@ -16,8 +17,9 @@ export declare class Frame {
     /**
      * Adds a new frame element to the current frame
      * @param frameElement Frame element to be added
+     * @param frameElementDefinition Definition of the frame element to be added
      */
-    addFrameElement(frameElement: string): void;
+    addFrameElement(frameElement: string, frameElementDefinition: string): void;
     /**
      * Checks if the given lexical unit exists in the current frame
      * @param lexicalUnit Lexical unit to be searched.
@@ -36,6 +38,12 @@ export declare class Frame {
      * @return The frame element at position index in the frameElements array
      */
     getFrameElement(index: number): string;
+    /**
+     * Accessor for a given index in the frameElementDefinitions array.
+     * @param index Index of the frame element
+     * @return The frame element at position index in the frameElementDefinitions array
+     */
+    getFrameElementDefinition(index: number): string;
     /**
      * Returns number of lexical units in the current frame
      * @return Number of lexical units in the current frame

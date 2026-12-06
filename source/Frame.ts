@@ -3,6 +3,7 @@ export class Frame {
     private readonly name: string
     private readonly lexicalUnits: Array<string>
     private readonly frameElements: Array<string>
+    private readonly frameElementDefinitions: Array<string>
 
     /**
      * Constructor of {@link Frame} class which takes inputStream as input and reads the frame
@@ -13,6 +14,7 @@ export class Frame {
         this.name = name
         this.lexicalUnits = []
         this.frameElements = []
+        this.frameElementDefinitions = []
     }
 
     /**
@@ -26,9 +28,11 @@ export class Frame {
     /**
      * Adds a new frame element to the current frame
      * @param frameElement Frame element to be added
+     * @param frameElementDefinition Definition of the frame element to be added
      */
-    addFrameElement(frameElement: string){
+    addFrameElement(frameElement: string, frameElementDefinition: string){
         this.frameElements.push(frameElement)
+        this.frameElementDefinitions.push(frameElementDefinition)
     }
 
     /**
@@ -56,6 +60,15 @@ export class Frame {
      */
     getFrameElement(index: number): string{
         return this.frameElements[index]
+    }
+
+    /**
+     * Accessor for a given index in the frameElementDefinitions array.
+     * @param index Index of the frame element
+     * @return The frame element at position index in the frameElementDefinitions array
+     */
+    getFrameElementDefinition(index: number): string{
+        return this.frameElementDefinitions[index]
     }
 
     /**

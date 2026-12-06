@@ -27,7 +27,12 @@ class FrameNet {
             let frameElements = lexicalUnits.getNextSibling();
             let frameElement = frameElements.getFirstChild();
             while (frameElement != undefined) {
-                currentFrame.addFrameElement(frameElement.getPcData());
+                if (frameElement.getAttributeValue("definition") != undefined) {
+                    currentFrame.addFrameElement(frameElement.getPcData(), frameElement.getAttributeValue("definition"));
+                }
+                else {
+                    currentFrame.addFrameElement(frameElement.getPcData(), "");
+                }
                 frameElement = frameElement.getNextSibling();
             }
             this.frames.push(currentFrame);

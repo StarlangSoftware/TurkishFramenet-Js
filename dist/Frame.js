@@ -5,6 +5,7 @@ class Frame {
     name;
     lexicalUnits;
     frameElements;
+    frameElementDefinitions;
     /**
      * Constructor of {@link Frame} class which takes inputStream as input and reads the frame
      *
@@ -14,6 +15,7 @@ class Frame {
         this.name = name;
         this.lexicalUnits = [];
         this.frameElements = [];
+        this.frameElementDefinitions = [];
     }
     /**
      * Adds a new lexical unit to the current frame
@@ -25,9 +27,11 @@ class Frame {
     /**
      * Adds a new frame element to the current frame
      * @param frameElement Frame element to be added
+     * @param frameElementDefinition Definition of the frame element to be added
      */
-    addFrameElement(frameElement) {
+    addFrameElement(frameElement, frameElementDefinition) {
         this.frameElements.push(frameElement);
+        this.frameElementDefinitions.push(frameElementDefinition);
     }
     /**
      * Checks if the given lexical unit exists in the current frame
@@ -52,6 +56,14 @@ class Frame {
      */
     getFrameElement(index) {
         return this.frameElements[index];
+    }
+    /**
+     * Accessor for a given index in the frameElementDefinitions array.
+     * @param index Index of the frame element
+     * @return The frame element at position index in the frameElementDefinitions array
+     */
+    getFrameElementDefinition(index) {
+        return this.frameElementDefinitions[index];
     }
     /**
      * Returns number of lexical units in the current frame
